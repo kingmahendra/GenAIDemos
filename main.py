@@ -1,10 +1,11 @@
-import os
-import requests
+
 from dotenv import load_dotenv
+from openai import OpenAI
 
 load_dotenv()
 
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+client = OpenAI()
+
 
 
 def generate_x_post(topic: str) -> str:
@@ -22,17 +23,8 @@ def generate_x_post(topic: str) -> str:
         "model": "gpt-4o-mini",
         "input": prompt,
     }
-    response = requests.post(
-        "https://api.openai.com/v1/responses", 
-        json = payload,
-        headers = {
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {OPENAI_API_KEY}",
-        }
-    )
-
-    response_text = response.json().get("output", [{}])[0].get("content", [{}])[0].get("text", "")
-    return response_text
+    response = client.responses.create(**payload)
+    return response.output_text
 
 
 def main():
