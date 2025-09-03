@@ -1,0 +1,10 @@
+[
+    {
+        "topic": "example-topic",
+        "post": "This is an example post content."
+    },
+    {
+        "topic": "another-topic",
+        "post": "Here is another example of a post."
+    }
+]
